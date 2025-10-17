@@ -90,13 +90,13 @@ export default function Hero() {
         <div className="flex gap-2 sm:gap-3">
           <button
             onClick={handlePrev}
-            className="px-2 sm:px-3 py-1 text-xs sm:text-sm border border-black text-black rounded-full hover:bg-gray-100 active:scale-95"
+            className="px-2 sm:px-3 py-1 text-xs sm:text-sm border border-black text-black rounded-[5px] hover:bg-gray-100 active:scale-95"
           >
             Prev
           </button>
           <button
             onClick={handleNext}
-            className="px-2 sm:px-3 py-1 text-xs sm:text-sm border border-black text-black rounded-full hover:bg-gray-100 active:scale-95"
+            className="px-2 sm:px-3 py-1 text-xs sm:text-sm border border-black text-black rounded-[5px] hover:bg-gray-100 active:scale-95"
           >
             Next
           </button>
