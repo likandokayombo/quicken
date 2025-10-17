@@ -1,117 +1,107 @@
-// "use client";
-
-// import { useEffect, useRef } from "react";
-// import { gsap } from "gsap";
-// import { ScrollingWaveform } from "@/components/ui/waveform";
-
-// export default function Hero() {
-//   const titleRef = useRef<HTMLHeadingElement | null>(null);
-//   const subtitleRef = useRef<HTMLParagraphElement | null>(null);
-
-//   useEffect(() => {
-//     if (!titleRef.current || !subtitleRef.current) return;
-
-//     // Split text manually
-//     const words = titleRef.current.textContent?.split(" ") ?? [];
-//     titleRef.current.innerHTML = words
-//       .map(
-//         (word) =>
-//           `<span class="word inline-block mr-2 overflow-hidden">${[...word]
-//             .map((char) => `<span class="char inline-block">${char}</span>`)
-//             .join("")}</span>`
-//       )
-//       .join("");
-
-//     // Create timeline for smooth sequencing
-//     const tl = gsap.timeline();
-
-//     tl.from(".word .char", {
-//       yPercent: 100,
-//       opacity: 0,
-//       duration: 1.2,
-//       ease: "power4.out",
-//       stagger: 0.03,
-//     }).from(
-//       subtitleRef.current,
-//       {
-//         yPercent: 50,
-//         opacity: 0,
-//         duration: 1,
-//         ease: "power2.out",
-//       },
-//       "-=0.5" // start subtitle animation slightly before title finishes
-//     );
-//   }, []);
-
-//   return (
-//     <section className="relative flex flex-col items-center justify-center h-screen text-center bg-gradient-to-b from-black to-gray-900 overflow-hidden px-4">
-//       <h1
-//         ref={titleRef}
-//         className="text-6xl md:text-7xl font-extrabold text-white tracking-tight leading-[1.1]"
-//       >
-//         Auraline
-//       </h1>
-
-//       <p
-//         ref={subtitleRef}
-//         className="mt-4 text-lg md:text-xl text-gray-300 max-w-xl"
-//       >
-//         Where audio meets motion — storytelling that speaks, moves, and flows.
-//       </p>
-
-//       <div className="mt-10 w-full max-w-md">
-//         <ScrollingWaveform
-//           height={80}
-//           barWidth={3}
-//           barGap={2}
-//           speed={30}
-//           fadeEdges={true}
-//           barColor="#4ade80"
-//         />
-//       </div>
-//     </section>
-//   );
-// }
-
-
-
-
-
 
 
 "use client";
 
-import { useEffect, useRef } from "react";
-import { gsap } from "gsap";
+import { useRef, useState } from "react";
+import { Bug, BugOff } from "lucide-react";
+import BoxCarousel, {
+  type BoxCarouselRef,
+  type CarouselItem,
+} from "@/components/fancy/carousel/box-carousel";
+
+// Carousel items
+const carouselItems: CarouselItem[] = [
+  {
+    id: "1",
+    type: "image",
+    src: "https://cdn.cosmos.so/778d0640-d4b8-45b4-8bbe-862e759c231d?format=jpeg",
+    alt: "Blurry poster",
+  },
+  {
+    id: "2",
+    type: "image",
+    src: "https://cdn.cosmos.so/27ac2696-1f2b-498e-8d3d-11f2dd358ab9?format=jpeg",
+    alt: "Abstract blurry figure",
+  },
+  {
+    id: "3",
+    type: "image",
+    src: "https://cdn.cosmos.so/c48b739d-202d-4340-ab6b-afa34f0d7142?format=jpeg",
+    alt: "Long exposure photo of a person",
+  },
+  {
+    id: "4",
+    type: "image",
+    src: "https://cdn.cosmos.so/5332f9ac-7823-4635-871d-d4b3032e1c62?format=jpeg",
+    alt: "Blurry portrait photo of a person",
+  },
+];
 
 export default function Hero() {
-  const titleRef = useRef<HTMLHeadingElement | null>(null);
-  const subtitleRef = useRef<HTMLParagraphElement | null>(null);
+  const carouselRef = useRef<BoxCarouselRef>(null);
+  const [debug, setDebug] = useState(false);
 
-  useEffect(() => {
-    if (titleRef.current && subtitleRef.current) {
-      gsap.fromTo(
-        titleRef.current,
-        { opacity: 0, y: -50 },
-        { opacity: 1, y: 0, duration: 1.5, ease: "power3.out" }
-      );
-
-      gsap.fromTo(
-        subtitleRef.current,
-        { opacity: 0, y: 50 },
-        { opacity: 1, y: 0, duration: 1.5, delay: 0.5, ease: "power3.out" }
-      );
-    }
-  }, []);
+  const handleNext = () => carouselRef.current?.next();
+  const handlePrev = () => carouselRef.current?.prev();
+  const toggleDebug = () => setDebug(!debug);
 
   return (
-    <section className="flex flex-col items-center justify-center h-screen bg-gradient-to-b from-blue-900 to-blue-800 text-white text-center px-4">
-      <h1 ref={titleRef} className="text-5xl md:text-6xl font-bold mb-4">
-        Animate Anything with GSAP
-      </h1>
-      <p ref={subtitleRef} className="text-xl md:text-2xl max-w-xl">
-        GSAP makes it easy to create high-performance animations in your Next.js apps.
-      </p>
+    <section className="relative flex flex-col items-center justify-center min-h-screen bg-gradient-to-b from-background to-muted/30 overflow-hidden px-4 sm:px-6">
+      {/* Background glow */}
+      <div className="absolute inset-0 bg-gradient-radial from-primary/10 via-transparent to-transparent blur-3xl" />
+
+      {/* Headline */}
+      <div className="z-10 text-center space-y-4 sm:space-y-6">
+        <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-tight">
+          Immersive <span className="text-primary">Visual Experience</span>
+        </h1>
+        <p className="text-sm sm:text-base md:text-lg lg:text-xl text-muted-foreground max-w-xl sm:max-w-2xl mx-auto">
+          Dive into dynamic design powered by our <strong>Box Carousel</strong> — responsive and beautiful on any screen.
+        </p>
+      </div>
+
+      {/* Carousel */}
+      <div className="z-10 mt-8 sm:mt-12 flex flex-col items-center gap-4 sm:gap-6 w-full max-w-5xl">
+        <div className="relative w-full flex justify-center">
+          <button
+            onClick={toggleDebug}
+            className="absolute -top-10 left-0 p-1.5 border border-black text-black rounded-full cursor-pointer hover:bg-gray-100 active:scale-95 transition-all"
+            title={debug ? "Debug Mode: ON" : "Debug Mode: OFF"}
+          >
+            {debug ? <Bug size={12} /> : <BugOff size={12} />}
+          </button>
+
+          {/* Tailwind responsive widths/heights */}
+          <BoxCarousel
+            ref={carouselRef}
+            items={carouselItems}
+            width={250} // fallback default
+            height={180}
+            className="w-[200px] h-[140px] sm:w-[250px] sm:h-[180px] md:w-[350px] md:h-[250px] lg:w-[400px] lg:h-[300px] xl:w-[500px] xl:h-[350px]"
+            direction="right"
+            debug={debug}
+            enableDrag
+            perspective={1000}
+            onIndexChange={(i) => console.log("Active index:", i)}
+          />
+        </div>
+
+        {/* Navigation buttons */}
+        <div className="flex gap-2 sm:gap-3">
+          <button
+            onClick={handlePrev}
+            className="px-2 sm:px-3 py-1 text-xs sm:text-sm border border-black text-black rounded-full hover:bg-gray-100 active:scale-95"
+          >
+            Prev
+          </button>
+          <button
+            onClick={handleNext}
+            className="px-2 sm:px-3 py-1 text-xs sm:text-sm border border-black text-black rounded-full hover:bg-gray-100 active:scale-95"
+          >
+            Next
+          </button>
+        </div>
+      </div>
     </section>
   );
 }
