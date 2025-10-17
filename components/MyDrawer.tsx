@@ -1,39 +1,50 @@
 
-'use client';
+"use client";
 
-import { Drawer } from 'vaul';
+import { Drawer } from "vaul";
 
 export default function VaulDrawer() {
   return (
     <Drawer.Root>
-      <Drawer.Trigger className="relative flex h-10 flex-shrink-0 items-center justify-center gap-2 overflow-hidden rounded-[5px] bg-orange-400 px-4 text-sm font-medium shadow-sm transition-all hover:bg-[#FAFAFA] dark:bg-[#161615] dark:hover:bg-[#1A1A19] dark:text-white">
+      <Drawer.Trigger className="relative flex h-10 flex-shrink-0 items-center justify-center gap-2 overflow-hidden rounded-[5px] bg-orange-400 px-4 text-sm font-medium shadow-sm transition-all hover:bg-[#FAFAFA] dark:bg-[#161615] dark:hover:bg-[#1A1A19] dark:text-white z-[1000]">
         Menu
       </Drawer.Trigger>
+
       <Drawer.Portal>
-        <Drawer.Overlay className="fixed inset-0 bg-black/40" />
-        <Drawer.Content className="bg-gray-100 flex flex-col rounded-t-[10px] mt-24 h-fit fixed bottom-0 left-0 right-0 outline-none">
+        {/* Overlay with high z-index */}
+        <Drawer.Overlay className="fixed inset-0 bg-black/40 z-[1100]" />
+
+        {/* Content with even higher z-index */}
+        <Drawer.Content className="bg-gray-100 flex flex-col rounded-t-[10px] mt-24 h-fit fixed bottom-0 left-0 right-0 outline-none z-[1200]">
           <div className="p-4 bg-white rounded-t-[10px] flex-1">
-            <div aria-hidden className="mx-auto w-12 h-1.5 flex-shrink-0 rounded-full bg-gray-300 mb-8" />
+            <div
+              aria-hidden
+              className="mx-auto w-12 h-1.5 flex-shrink-0 rounded-full bg-gray-300 mb-8"
+            />
             <div className="max-w-md mx-auto">
-              <Drawer.Title className="font-medium mb-4 text-gray-900">Drawer for React.</Drawer.Title>
+              <Drawer.Title className="font-medium mb-4 text-gray-900">
+                Hello!
+              </Drawer.Title>
               <p className="text-gray-600 mb-2">
-                This component can be used as a Dialog replacement on mobile and tablet devices. You can read about why
-                and how it was built{' '}
-                <a target="_blank" className="underline" href="https://emilkowal.ski/ui/building-a-drawer-component">
-                  here
-                </a>
+                Sed vitae lorem in quam facilisis dictum. Fusce consectetur lorem a diam
+               vestibulum, non pulvinar sapien consequat. Integer ac ex nec neque tincidunt
+                  venenatis.{" "}
+               
                 .
               </p>
               <p className="text-gray-600 mb-2">
-                This one specifically is the most simplest setup you can have, just a simple drawer with a trigger.
+               Sed vitae lorem in quam facilisis dictum. Fusce consectetur lorem a diam
+               vestibulum, non pulvinar sapien consequat. Integer ac ex nec neque tincidunt
+                  venenatis.
               </p>
+
             </div>
           </div>
           <div className="p-4 bg-gray-100 border-t border-gray-200 mt-auto">
             <div className="flex gap-6 justify-end max-w-md mx-auto">
               <a
                 className="text-xs text-gray-600 flex items-center gap-0.25"
-                href="https://github.com/emilkowalski/vaul"
+                href="https://github.com/likandokayombo"
                 target="_blank"
               >
                 GitHub
@@ -56,7 +67,7 @@ export default function VaulDrawer() {
               </a>
               <a
                 className="text-xs text-gray-600 flex items-center gap-0.25"
-                href="https://twitter.com/emilkowalski_"
+                href="https://twitter.com/likandokayombo"
                 target="_blank"
               >
                 Twitter
