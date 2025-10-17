@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+
 import "./globals.css";
 import Navbar from "@/components/Navbar";
+import StickyFooterDemo from "@/components/fancy/footer/sticky-footer-demo"
 import localFont from 'next/font/local';
 
 
@@ -25,6 +26,7 @@ export default function RootLayout({
       <body className="antialiased">
         <Navbar />
         {children}
+         <StickyFooterDemo />
       </body>
     </html>
   );
