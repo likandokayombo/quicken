@@ -5,8 +5,6 @@ import Navbar from "@/components/Navbar";
 import StickyFooterDemo from "@/components/fancy/footer/sticky-footer-demo"
 import localFont from 'next/font/local';
 
-
-
 const myFont = localFont({
   src: '/fonts/BerkeleyMono-Regular.woff2'
 })

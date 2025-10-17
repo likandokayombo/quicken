@@ -6,7 +6,7 @@ const StickyFooterDemo: React.FC = () => {
   return (
     <div className="w-full bg-[#efefef] flex flex-col min-h-screen overflow-auto">
       {/* Main content area */}
-      <div className="flex-1 relative w-full flex items-center justify-center text-2xl md:text-7xl font-bold uppercase bg-[#ff5941] text-white">
+      <div className="flex-1 relative w-full flex items-center justify-center text-2xl md:text-7xl font-bold uppercase bg-orange-400 text-white">
         Scroll down ↓
       </div>
 
@@ -27,8 +27,8 @@ const StickyFooterDemo: React.FC = () => {
           </div>
 
           {/* Large decorative word behind links */}
-          <h2 className="absolute bottom-0 left-0 translate-y-1/3 sm:text-[192px] text-[80px] text-[#ff5941] font-calendas select-none pointer-events-none">
-            fancy
+          <h2 className="absolute bottom-0 left-0 translate-y-1/3 sm:text-[192px] text-[80px] text-black font-calendas select-none pointer-events-none">
+            Quicken
           </h2>
         </div>
       </footer>
