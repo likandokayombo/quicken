@@ -90,7 +90,7 @@ export default function StackingCardsDemo() {
                   alt={title}
                   className="object-cover"
                   fill
-                  priority
+                  loading="lazy" // lazy loading enabled
                 />
               </div>
             </div>

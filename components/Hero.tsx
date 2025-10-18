@@ -1,13 +1,15 @@
 
 
+
+
+
+
 "use client";
 
 import { useRef, useState } from "react";
 import { Bug, BugOff } from "lucide-react";
-import BoxCarousel, {
-  type BoxCarouselRef,
-  type CarouselItem,
-} from "@/components/fancy/carousel/box-carousel";
+import BoxCarousel, { type BoxCarouselRef, type CarouselItem } from "@/components/fancy/carousel/box-carousel";
+import Image from "next/image";
 
 // Carousel items
 const carouselItems: CarouselItem[] = [
@@ -71,11 +73,10 @@ export default function Hero() {
             {debug ? <Bug size={12} /> : <BugOff size={12} />}
           </button>
 
-          {/* Tailwind responsive widths/heights */}
           <BoxCarousel
             ref={carouselRef}
             items={carouselItems}
-            width={250} // fallback default
+            width={250}
             height={180}
             className="w-[200px] h-[140px] sm:w-[250px] sm:h-[180px] md:w-[350px] md:h-[250px] lg:w-[400px] lg:h-[300px] xl:w-[500px] xl:h-[350px]"
             direction="right"
@@ -83,7 +84,21 @@ export default function Hero() {
             enableDrag
             perspective={1000}
             onIndexChange={(i) => console.log("Active index:", i)}
-          />
+          >
+            {carouselItems.map((item) =>
+              item.type === "image" ? (
+                <div key={item.id} className="relative w-full h-full">
+                  <Image
+                    src={item.src}
+                    alt={item.alt || ""}
+                    fill
+                    className="object-cover"
+                    loading="lazy" // Lazy loading here
+                  />
+                </div>
+              ) : null
+            )}
+          </BoxCarousel>
         </div>
 
         {/* Navigation buttons */}
